@@ -16,6 +16,7 @@ dependencies {
     compileOnly(project(":libraries:packets:packets-api"))
     compileOnly("net.kyori:adventure-text-serializer-ansi:4.26.1")
 
+    testImplementation("net.kyori:adventure-text-serializer-ansi:4.26.1")
     testImplementation(project(":libraries:packets"))
     testImplementation(project(":libraries:packets:packets-api"))
     testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
