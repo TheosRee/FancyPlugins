@@ -2,8 +2,9 @@ package de.oliver.fancysitula.versions.v26_1.packets;
 
 import de.oliver.fancysitula.api.entities.FS_RealPlayer;
 import de.oliver.fancysitula.api.packets.FS_ClientboundSetPassengersPacket;
-import de.oliver.fancysitula.api.utils.reflections.ReflectionUtils;
 import de.oliver.fancysitula.versions.v26_1.utils.VanillaPlayerAdapter;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundSetPassengersPacket;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -23,16 +24,10 @@ public class ClientboundSetPassengersPacketImpl extends FS_ClientboundSetPasseng
             passengers[i] = this.passengers.get(i);
         }
 
-        try {
-            ClientboundSetPassengersPacket packet = ReflectionUtils.createUnsafeInstance(ClientboundSetPassengersPacket.class);
-            ReflectionUtils.setFinalField(packet, "vehicle", entityId);
-            ReflectionUtils.setFinalField(packet, "passengers", passengers);
-            return packet;
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        return null;
+        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer(6));
+        buffer.writeVarInt(entityId);
+        buffer.writeVarIntArray(passengers);
+        return ClientboundSetPassengersPacket.STREAM_CODEC.decode(buffer);
     }
 
     @Override
