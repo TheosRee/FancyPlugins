@@ -2,8 +2,9 @@ package de.oliver.fancysitula.versions.v1_21_11.packets;
 
 import de.oliver.fancysitula.api.entities.FS_RealPlayer;
 import de.oliver.fancysitula.api.packets.FS_ClientboundAnimatePacket;
-import de.oliver.fancysitula.api.utils.reflections.ReflectionUtils;
 import de.oliver.fancysitula.versions.v1_21_11.utils.VanillaPlayerAdapter;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -15,16 +16,10 @@ public class ClientboundAnimatePacketImpl extends FS_ClientboundAnimatePacket {
 
     @Override
     public Object createPacket() {
-        ClientboundAnimatePacket packet = null;
-
-        try {
-            packet = ReflectionUtils.createUnsafeInstance(ClientboundAnimatePacket.class);
-            ReflectionUtils.setFinalField(packet, "id", entityId);
-            ReflectionUtils.setFinalField(packet, "action", animationId);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return packet;
+        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer(5));
+        buffer.writeVarInt(entityId);
+        buffer.writeByte(animationId);
+        return ClientboundAnimatePacket.STREAM_CODEC.decode(buffer);
     }
 
     @Override
