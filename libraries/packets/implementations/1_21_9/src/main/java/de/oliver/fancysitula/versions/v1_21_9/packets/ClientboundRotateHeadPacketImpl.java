@@ -3,8 +3,9 @@ package de.oliver.fancysitula.versions.v1_21_9.packets;
 import de.oliver.fancysitula.api.entities.FS_RealPlayer;
 import de.oliver.fancysitula.api.packets.FS_ClientboundRotateHeadPacket;
 import de.oliver.fancysitula.api.utils.AngelConverter;
-import de.oliver.fancysitula.api.utils.reflections.ReflectionUtils;
 import de.oliver.fancysitula.versions.v1_21_9.utils.VanillaPlayerAdapter;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundRotateHeadPacket;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -16,16 +17,10 @@ public class ClientboundRotateHeadPacketImpl extends FS_ClientboundRotateHeadPac
 
     @Override
     public Object createPacket() {
-        ClientboundRotateHeadPacket packet = null;
-
-        try {
-            packet = ReflectionUtils.createUnsafeInstance(ClientboundRotateHeadPacket.class);
-            ReflectionUtils.setFinalField(packet, "entityId", entityId);
-            ReflectionUtils.setFinalField(packet, "yHeadRot", AngelConverter.degreesToVanillaByte(headYaw));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return packet;
+        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer(5));
+        buffer.writeVarInt(entityId);
+        buffer.writeByte(AngelConverter.degreesToVanillaByte(headYaw));
+        return ClientboundRotateHeadPacket.STREAM_CODEC.decode(buffer);
     }
 
     @Override
