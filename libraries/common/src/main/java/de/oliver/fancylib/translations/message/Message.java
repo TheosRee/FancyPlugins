@@ -29,7 +29,7 @@ public abstract class Message {
     }
 
     /**
-     * Replaces a placeholder in the message
+     * Replaces a placeholder in the message.
      *
      * @param placeholder the placeholder to replace
      * @param replacement the replacement
@@ -38,7 +38,7 @@ public abstract class Message {
     public abstract Message replace(String placeholder, String replacement);
 
     /**
-     * Replaces a placeholder in the message, all known tags are stripped from the replacement
+     * Replaces a placeholder in the message, all known tags are stripped from the replacement.
      *
      * @param placeholder the placeholder to replace
      * @param replacement the replacement
@@ -47,63 +47,63 @@ public abstract class Message {
     public abstract Message replaceStripped(String placeholder, String replacement);
 
     /**
-     * Adds the prefix to the message
+     * Adds the prefix to the message.
      *
      * @return this message
      */
     public abstract Message withPrefix();
 
     /**
-     * Adds the primary color to the message
+     * Adds the primary color to the message.
      *
      * @return this message
      */
     public abstract Message primary();
 
     /**
-     * Adds the secondary color to the message
+     * Adds the secondary color to the message.
      *
      * @return this message
      */
     public abstract Message secondary();
 
     /**
-     * Adds the success color to the message
+     * Adds the success color to the message.
      *
      * @return this message
      */
     public abstract Message success();
 
     /**
-     * Adds the warning color to the message
+     * Adds the warning color to the message.
      *
      * @return this message
      */
     public abstract Message warning();
 
     /**
-     * Adds the error color to the message
+     * Adds the error color to the message.
      *
      * @return this message
      */
     public abstract Message error();
 
     /**
-     * Applies custom placeholders to the message
+     * Applies custom placeholders to the message.
      *
      * @return this message
      */
     public abstract Message applyCustomPlaceholders();
 
     /**
-     * Builds the message as a component
+     * Builds the message as a component.
      *
      * @return the built component
      */
     public abstract Component buildComponent();
 
     /**
-     * Copies the message
+     * Copies the message.
      *
      * @return the copied message
      */

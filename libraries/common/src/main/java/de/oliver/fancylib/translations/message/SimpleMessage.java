@@ -87,6 +87,7 @@ public class SimpleMessage extends Message {
         return message;
     }
 
+    @Override
     public void actionbar(Player receiver) {
         receiver.sendActionBar(buildComponent());
     }

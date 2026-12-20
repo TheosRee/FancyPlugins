@@ -1,5 +1,6 @@
 package de.oliver.fancylib.translations;
 
+import de.oliver.fancylib.translations.message.EmptyMessage;
 import de.oliver.fancylib.translations.message.Message;
 import de.oliver.fancylib.translations.message.MultiMessage;
 import de.oliver.fancylib.translations.message.SimpleMessage;
@@ -94,7 +95,13 @@ public class Translator {
 
         for (String key : messages.getKeys(true)) {
             if (messages.isString(key)) {
-                SimpleMessage message = new SimpleMessage(textConfig, messages.getString(key));
+                String messageValue = messages.getString(key);
+                Message message;
+                if (messageValue.isBlank()) {
+                    message = new EmptyMessage(textConfig);
+                } else {
+                    message = new SimpleMessage(textConfig, messageValue);
+                }
                 language.addMessage(key, message);
                 continue;
             }
